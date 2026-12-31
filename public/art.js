@@ -6,7 +6,7 @@
   const image = new Image();
   const ctx = canvas.getContext('2d');
   const controls = document.querySelector('figcaption');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const paused = () => document.documentElement.dataset.motion !== 'on';
   const names = ['ASCII', 'Halftone', 'Marble'];
   const lite = document.documentElement.classList.contains('lite') || location.protocol === 'file:';
   // Bound all backing buffers on mobile. A 640px surface uses 28% of a 1200px surface.
@@ -137,7 +137,8 @@
     ctx.drawImage(prints[index], 0, 0);
   }
 
-  function change(direction) {
+  function change(direction, automatic = false) {
+    if (!automatic) scheduleChange(10500);
     if (!loaded) return;
     if (!prints[2] || (lite && !prints[1])) {
       queuedStep += direction;
@@ -149,9 +150,10 @@
     stage.classList.remove('passive');
     const previous = index;
     index = (((index + direction) % names.length) + names.length) % names.length;
+    controls.querySelector('[aria-live]').setAttribute('aria-live', automatic ? 'off' : 'polite');
     document.querySelector('#art-number').textContent = '0' + (index + 1);
     document.querySelector('#art-name').textContent = ' ' + names[index];
-    if (!reduce.matches) {
+    if (!paused()) {
       document.querySelector('#art-number').animate?.(
         [
           { opacity: 0, translate: '0 6px' },
@@ -162,10 +164,10 @@
     }
     if (index === 1 && !prints[1]) prints[1] = halftone();
     cancelAnimationFrame(frame);
-    if (reduce.matches) return paint();
+    if (paused()) return paint();
     const start = performance.now();
     function scan(now) {
-      const progress = clamp((now - start) / (lite ? 320 : 520));
+      const progress = clamp((now - start) / (lite ? 520 : 860));
       if (progress === 1) return paint();
       ctx.clearRect(0, 0, size, size);
       // Only slice the moving scan line. The rest takes two draw calls.
@@ -226,7 +228,7 @@
     if (Math.abs(pointer.target - radius) > 0.75) frame = requestAnimationFrame(reveal);
   }
   function move(e) {
-    if (!loaded || reduce.matches) return;
+    if (!loaded || paused()) return;
     if (!prints[2]) {
       preloadViews();
       return;
@@ -252,7 +254,7 @@
     dirty = null;
     paint();
   }
-  reduce.addEventListener('change', settle);
+  document.addEventListener('motionchange', settle);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) settle();
   });
@@ -264,12 +266,41 @@
     if (e.pointerType !== 'mouse') leave();
   });
 
+  // Pause automatic transitions while a visitor inspects the print or opens a dialog.
+  let timer;
+  let visible = false;
+  function scheduleChange(delay = 5700) {
+    clearTimeout(timer);
+    if (!visible || !loaded || paused() || document.hidden || document.querySelector('dialog[open]'))
+      return;
+    timer = setTimeout(() => {
+      if (!pointer.target && (!navigator.connection?.saveData || prints[2])) change(1, true);
+      scheduleChange();
+    }, delay);
+  }
+  const refresh = () => scheduleChange();
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) settle();
+      scheduleChange();
+    },
+    { threshold: 0.24 },
+  );
+  observer.observe(stage);
+  document.addEventListener('motionchange', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  document.querySelectorAll('dialog').forEach((dialog) => {
+    new MutationObserver(refresh).observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  });
+
   let queuedStep = 0;
   let loadingViews = false;
   function show() {
     if (lite) stage.classList.add('passive');
     else paint();
     loaded = true;
+    scheduleChange();
     stage.classList.add('rendered');
     controls.querySelectorAll('button').forEach((btn) => (btn.disabled = false));
   }

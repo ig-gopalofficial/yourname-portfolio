@@ -292,7 +292,7 @@ h1 {
   letter-spacing: -0.042em;
   margin-top: clamp(13px, 2.2svh, 26px);
 }
-.role span {
+.role-prefix {
   letter-spacing: -0.1em;
   color: #737373;
   margin-right: 0.08em;
@@ -1054,16 +1054,6 @@ input {
     font-size: 15px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::after,
-  *::before {
-    scroll-behavior: auto !important;
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 .stage {
   background: var(--black);
 }

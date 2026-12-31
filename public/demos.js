@@ -4,7 +4,7 @@
   if (!dialog.showModal) return;
   const stage = dialog.querySelector('.playground');
   const title = dialog.querySelector('#demo-title');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const paused = () => document.documentElement.dataset.motion !== 'on';
   dialog.querySelector('.close').onclick = () => dialog.close();
   dialog.addEventListener('click', (event) => {
     if (event.target === dialog) dialog.close();
@@ -48,12 +48,20 @@
     });
     const toggle = document.createElement('button');
     toggle.className = 'toggle-orbit';
-    let playing = !reduced.matches;
+    let playing = !paused();
     function update() {
       group.classList.toggle('playing', playing);
       toggle.textContent = playing ? 'Pause rotation' : 'Start rotation';
     }
     toggle.onclick = () => {
+      if (paused()) {
+        // The visitor explicitly started this demo while global motion is off.
+        group.style.setProperty(
+          'animation',
+          playing ? 'none' : 'orbit 22s linear infinite',
+          'important',
+        );
+      }
       playing = !playing;
       update();
     };
@@ -111,4 +119,82 @@
       dialog.showModal();
     });
   });
+})();
+
+// Cycle the visible covers through small, non-interactive versions of the demos.
+(() => {
+  const previews = {
+    'art/layers.webp':
+      '<div class="layers scene"><div><span>HTML</span><span>CSS</span><span>JS</span></div></div>',
+    'art/orbit.webp':
+      '<div class="orbit scene"><div>' +
+      Array.from({ length: 10 }, (_, i) => '<i style="rotate:' + i * 18 + 'deg"></i>').join('') +
+      '</div></div>',
+    'art/knight.webp': '<div class="scene"><div class="mini-board"><span>♞</span></div></div>',
+  };
+  const cards = [...document.querySelectorAll('.project')].filter((card) => {
+    const html = previews[card.getAttribute('href')];
+    if (!html) return false;
+    const layer = document.createElement('div');
+    layer.className = 'motion-preview';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML = html;
+    card.querySelector('.cover').append(layer);
+    return true;
+  });
+  const seen = new Set();
+  let current;
+  let timer;
+  function show(card) {
+    current?.classList.remove('previewing');
+    current = card;
+    current?.classList.add('previewing');
+  }
+  function allowed() {
+    return (
+      document.documentElement.dataset.motion === 'on' &&
+      !document.hidden &&
+      !document.querySelector('dialog[open]')
+    );
+  }
+  function rotate() {
+    if (!allowed()) return;
+    const visible = cards.filter((card) => seen.has(card));
+    if (!visible.length) return;
+    const next = (visible.indexOf(current) + 1) % visible.length;
+    if (visible.length === 1 && current) show(null);
+    else show(visible[next]);
+    timer = setTimeout(rotate, current ? 3900 : 2000);
+  }
+  function reschedule() {
+    clearTimeout(timer);
+    if (!allowed() || !seen.has(current)) show(null);
+    if (allowed() && seen.size) timer = setTimeout(rotate, current ? 3900 : 1150);
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const card = entry.target.closest('.project');
+        if (entry.intersectionRatio >= 0.33) seen.add(card);
+        else seen.delete(card);
+      }
+      reschedule();
+    },
+    { threshold: [0, 0.33] },
+  );
+  cards.forEach((card) => {
+    observer.observe(card.querySelector('.cover'));
+    card.addEventListener('pointerenter', (e) => {
+      if (!allowed() || e.pointerType !== 'mouse' || !seen.has(card)) return;
+      show(card);
+      reschedule();
+    });
+  });
+  document.addEventListener('motionchange', reschedule);
+  document.addEventListener('visibilitychange', reschedule);
+  document
+    .querySelectorAll('dialog')
+    .forEach((el) =>
+      new MutationObserver(reschedule).observe(el, { attributes: true, attributeFilter: ['open'] }),
+    );
 })();

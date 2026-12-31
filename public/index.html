@@ -98,6 +98,13 @@
           <a href="#contact">Contact</a>
         </nav>
         <div class="header-actions">
+          <button class="motion-control" aria-label="Motion" aria-pressed="false">
+            <svg viewBox="0 0 18 18" aria-hidden="true">
+              <path d="M5 3v12M13 3v12" class="pause-icon" />
+              <path d="M4 2L16 9L4 16Z" class="play-icon" />
+            </svg>
+            <span>Motion</span>
+          </button>
           <button class="terminal-open" aria-haspopup="dialog">
             <svg><use href="#prompt" /></svg>Terminal <kbd>⌘ K</kbd>
           </button>
@@ -113,7 +120,16 @@
           <div class="intro">
             <p class="status"><span></span>Available for work</p>
             <h1>Yourname<span class="cursor" aria-hidden="true">_</span></h1>
-            <p class="role"><span aria-hidden="true">//</span> Full-Stack Developer</p>
+            <p class="role">
+              <span class="sr-only">Full-Stack Developer</span>
+              <span class="role-prefix" aria-hidden="true">//</span>
+              <span
+                class="job"
+                data-roles="Creative Coder|Python Developer|API Developer"
+                aria-hidden="true"
+                >Full-Stack Developer</span
+              >
+            </p>
             <p class="bio">
               I build interactive websites, Node.js APIs, and Python tools that automate everyday tasks.
             </p>
