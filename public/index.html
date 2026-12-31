@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#080808" />
+    <title>Yourname — Full-Stack Developer</title>
+    <meta
+      name="description"
+      content="Yourname builds interactive websites, Node.js APIs and Python automation. Explore interactive projects, or get in touch about a project."
+    />
+    <meta property="og:title" content="Yourname — Full-Stack Developer" />
+    <meta property="og:description" content="Selected projects and experiments in creative coding." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="art/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Yourname. Full-Stack Developer. A marble sculpture drawn in code."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="favicon.svg" />
+    <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="art/ascii-640.webp" as="image" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="motion.css" />
+    <script src="motion.js" defer></script>
+    <script src="art.js" defer></script>
+    <script src="demos.js" defer></script>
+    <script src="app.js" defer></script>
+    <noscript>
+      <style>
+        .header-actions,
+        .time,
+        figcaption,
+        .copy {
+          display: none;
+        }
+        @media (max-width: 680px) {
+          #nav {
+            display: flex;
+            position: static;
+            background: none;
+            padding: 0;
+            border: none;
+            gap: 20px;
+          }
+          #nav a {
+            font-size: 13px;
+          }
+          #nav a:before {
+            display: none;
+          }
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="symbol" viewBox="0 0 58 42">
+          <path
+            fill="currentColor"
+            stroke="none"
+            d="M1 1H14L22 18L35 1H49L26 29L23 41H11L15 27ZM29 41L32 32H54L51 41Z"
+          />
+        </symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" /></symbol>
+        <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8" /></symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h20m-8-8 8 8-8 8" /></symbol>
+        <symbol id="prompt" viewBox="0 0 24 24"><path d="m3 5 7 7-7 7m9 0h9" /></symbol>
+        <symbol id="globe" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10" />
+          <ellipse cx="12" cy="12" rx="4.5" ry="10" />
+          <path d="M2 12h20" />
+        </symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+        <symbol id="copy" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="12" height="12" rx="2" />
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+        </symbol>
+      </defs>
+    </svg>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+      <div class="progress" aria-hidden="true"></div>
+      <div class="wrap nav-row">
+        <a class="brand" aria-label="Yourname home" href="#home"
+          ><svg><use href="#symbol" /></svg
+        ></a>
+        <nav id="nav" aria-label="Main navigation">
+          <a href="#home" aria-current="location">Home</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button class="terminal-open" aria-haspopup="dialog">
+            <svg><use href="#prompt" /></svg>Terminal <kbd>⌘ K</kbd>
+          </button>
+          <button id="menu" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+            <i></i><i></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main id="main">
+      <section id="home" class="hero" aria-label="Introduction">
+        <div class="wrap hero-inner">
+          <div class="intro">
+            <p class="status"><span></span>Available for work</p>
+            <h1>Yourname<span class="cursor" aria-hidden="true">_</span></h1>
+            <p class="role"><span aria-hidden="true">//</span> Full-Stack Developer</p>
+            <p class="bio">
+              I build interactive websites, Node.js APIs, and Python tools that automate everyday tasks.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="#work"
+                >View work <svg><use href="#down" /></svg
+              ></a>
+              <a class="button secondary" href="#contact"
+                >Get in touch <svg><use href="#diagonal" /></svg
+              ></a>
+            </div>
+          </div>
+          <figure class="sculpture" aria-label="Interactive sculpture" aria-roledescription="carousel">
+            <div class="stage">
+              <div class="markers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <img
+                src="art/ascii-640.webp"
+                alt="Sculpted marble head turned toward the text"
+                width="640"
+                height="640"
+                fetchpriority="high"
+              />
+              <canvas
+                role="img"
+                aria-label="A classical marble head rendered in ASCII, halftone dots, or stone"
+              ></canvas>
+            </div>
+            <figcaption>
+              <button disabled data-step="-1" aria-label="Previous sculpture rendering" class="circle">
+                <svg class="reverse"><use href="#arrow" /></svg>
+              </button>
+              <span aria-live="polite" aria-atomic="true"
+                ><span id="art-number">01</span><span class="slash">/</span><span class="count">03</span
+                ><span class="sr-only" id="art-name"> ASCII</span></span
+              >
+              <button disabled data-step="1" aria-label="Next sculpture rendering" class="circle">
+                <svg><use href="#arrow" /></svg>
+              </button>
+            </figcaption>
+          </figure>
+          <div class="hero-foot">
+            <a href="#work" class="scroll"
+              ><svg><use href="#down" /></svg> Scroll to explore</a
+            >
+            <p class="time">
+              <svg><use href="#globe" /></svg><time aria-label="Local time">00:00:00</time> LOCAL
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="wrap section" id="work">
+        <p class="section-tag">// 01 &nbsp; Work</p>
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <a
+            href="https://github.com/ig-gopalofficial/yourname-portfolio"
+            target="_blank"
+            rel="noopener"
+            class="inline-link"
+            >GitHub <svg><use href="#diagonal" /></svg
+          ></a>
+        </div>
+        <!-- Replace each cover link with your project URL to open it directly. -->
+        <div class="projects">
+          <a class="project" href="art/layers.webp">
+            <div class="cover">
+              <img src="art/layers.webp" width="724" height="724" loading="lazy" alt="" />
+            </div>
+            <div class="project-title">
+              <h3>Layer Stack</h3>
+              <svg><use href="#diagonal" /></svg>
+            </div>
+            <p>
+              Three glass panels built with CSS. Adjust the space between them to see how depth changes
+              the interface.
+            </p>
+            <span>Explore layers</span>
+          </a>
+          <a class="project" href="art/orbit.webp">
+            <div class="cover">
+              <img src="art/orbit.webp" width="724" height="724" loading="lazy" alt="" />
+            </div>
+            <div class="project-title">
+              <h3>Orbit</h3>
+              <svg><use href="#diagonal" /></svg>
+            </div>
+            <p>A study in motion made from rotating rings. Change the angle to draw a new shape.</p>
+            <span>Play with motion</span>
+          </a>
+          <a class="project" href="art/knight.webp">
+            <div class="cover">
+              <img src="art/knight.webp" width="724" height="724" loading="lazy" alt="" />
+            </div>
+            <div class="project-title">
+              <h3>Knight Moves</h3>
+              <svg><use href="#diagonal" /></svg>
+            </div>
+            <p>A small chess visualizer. Move a knight around the board to explore its L-shaped path.</p>
+            <span>Try the board</span>
+          </a>
+        </div>
+      </section>
+      <section class="wrap section" id="about">
+        <div class="about-text">
+          <p class="section-tag">// 02 &nbsp; About</p>
+          <h2>Behind the code</h2>
+          <p>
+            I’m Yourname, a full-stack developer. I started with HTML and CSS, then picked up JavaScript
+            to make my pages respond to people.
+          </p>
+          <p>
+            I split my time between building APIs, writing Python scripts, and experimenting with Canvas.
+            The sculpture on this page started with a question. How much of a face can you draw with a
+            handful of characters?
+          </p>
+        </div>
+        <div class="stack">
+          <div class="stack-caption">
+            <svg><use href="#prompt" /></svg> stack.json
+          </div>
+          <dl>
+            <div>
+              <dt>01</dt>
+              <dd><b>Frontend</b>HTML, CSS, JavaScript</dd>
+            </div>
+            <div>
+              <dt>02</dt>
+              <dd><b>Backend</b>Node.js, REST, WebSockets</dd>
+            </div>
+            <div>
+              <dt>03</dt>
+              <dd><b>Automation</b>Python, asyncio</dd>
+            </div>
+            <div>
+              <dt>04</dt>
+              <dd><b>Creative coding</b>Canvas, WebGL</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <section class="wrap section contact" id="contact">
+        <p class="section-tag">// 03 &nbsp; Contact</p>
+        <h2>Let’s talk<span class="cursor" aria-hidden="true">_</span></h2>
+        <div class="mail-line">
+          <a class="inline-link" href="mailto:hello@example.com"
+            >hello@example.com <svg><use href="#diagonal" /></svg
+          ></a>
+          <button class="circle copy" aria-label="Copy email address" title="Copy email address">
+            <svg><use href="#copy" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>© 2026 Yourname</span>
+      <a
+        href="https://github.com/ig-gopalofficial/yourname-portfolio"
+        target="_blank"
+        rel="noopener"
+        class="inline-link"
+        >GitHub <svg><use href="#diagonal" /></svg
+      ></a>
+      <a class="inline-link" href="#home"
+        >Back to top <svg class="reverse"><use href="#down" /></svg
+      ></a>
+    </footer>
+    <dialog id="demo" aria-labelledby="demo-title">
+      <div class="dialog-title">
+        <svg><use href="#prompt" /></svg><span id="demo-title"></span>
+        <button class="close" aria-label="Close project">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="playground"></div>
+    </dialog>
+    <dialog id="terminal" aria-label="Portfolio terminal">
+      <div class="dialog-title">
+        <svg><use href="#prompt" /></svg> guest@portfolio:~
+        <button class="close" aria-label="Close terminal">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div class="shell">
+        <p>Type a command or choose one below.</p>
+        <div class="commands">
+          <button>home</button><button>work</button><button>about</button><button>stack</button
+          ><button>contact</button><button>copy email</button><button>github</button
+          ><button>clear</button>
+        </div>
+        <div class="log" role="log" aria-label="Command output"></div>
+        <form>
+          <label for="command">~ $</label
+          ><input
+            id="command"
+            autofocus
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Terminal command"
+            maxlength="100"
+            placeholder="Type help"
+          /><button aria-label="Run command">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </form>
+      </div>
+    </dialog>
+    <div class="toast" role="status"></div>
+  </body>
+</html>

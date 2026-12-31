@@ -1,0 +1,392 @@
+.progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: #eee;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+.letter-run > span {
+  display: inline-block;
+}
+.click-wave {
+  position: fixed;
+  pointer-events: none;
+  z-index: 20;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  width: 46px;
+  height: 46px;
+  margin: -23px;
+  box-shadow:
+    0 0 0 1px #0004,
+    inset 0 0 0 1px #0004;
+}
+.lite .header.scrolled,
+.lite .header.open {
+  background: #090909;
+  backdrop-filter: none;
+}
+.lite dialog::backdrop {
+  background: #000d;
+  backdrop-filter: none;
+}
+.lite .stage:before {
+  display: none;
+}
+.mail-line {
+  max-width: 100%;
+}
+.mail-line a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes key-in {
+  from {
+    clip-path: inset(-10% 100% -10% 0);
+  }
+  to {
+    clip-path: inset(-10% 0 -10% 0);
+  }
+}
+@keyframes blink {
+  0%,
+  42%,
+  100% {
+    opacity: 1;
+  }
+  58%,
+  80% {
+    opacity: 0.2;
+  }
+}
+@keyframes signal {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(3.1);
+    opacity: 0;
+  }
+}
+@keyframes trace {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes spin-in {
+  from {
+    rotate: -90deg;
+    opacity: 0.1;
+  }
+  to {
+    rotate: 0deg;
+    opacity: 1;
+  }
+}
+@keyframes flow {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 4px;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status span {
+    position: relative;
+  }
+  .status span::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid white;
+    border-radius: 50%;
+    animation: signal 2.4s ease-out infinite;
+  }
+  .cursor {
+    animation: blink 1.8s ease-in-out infinite;
+  }
+  .role {
+    width: fit-content;
+    animation: key-in 0.65s steps(24, end) 0.23s backwards;
+  }
+  .markers i {
+    animation: spin-in 0.76s ease-out backwards;
+  }
+  .stage.rendered canvas {
+    animation: sharpen 0.38s ease-out backwards;
+  }
+  .scroll svg {
+    animation: flow 2.4s ease-in-out infinite;
+  }
+  .offscreen *,
+  .offscreen .status span:after {
+    animation-play-state: paused;
+  }
+  .hero .markers {
+    transition: color 0.35s;
+  }
+  .sculpture:hover .markers {
+    color: #ccc;
+  }
+  .hero .markers i {
+    transition: rotate 0.55s;
+  }
+  .sculpture:hover .markers i {
+    rotate: 90deg;
+  }
+  .section-tag {
+    transition: letter-spacing 0.36s;
+  }
+  .section-tag:hover {
+    letter-spacing: 0.1em;
+  }
+  .circle,
+  .terminal-open,
+  .button,
+  .commands button,
+  .brand {
+    transition:
+      translate 0.28s,
+      color 0.2s,
+      border-color 0.25s,
+      background-color 0.25s;
+  }
+  .button {
+    position: relative;
+    overflow: hidden;
+  }
+  .button::after,
+  .cover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(108deg, transparent 25%, #ffffff29 50%, transparent 75%);
+    transform: translateX(-110%);
+    transition: transform 0s;
+  }
+  .cover {
+    position: relative;
+  }
+  .primary::after {
+    background: linear-gradient(108deg, transparent 25%, #aaa5 50%, transparent 75%);
+  }
+  .project {
+    transition: translate 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  nav a:after,
+  .inline-link:after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s;
+  }
+  .inline-link {
+    position: relative;
+  }
+  .stack {
+    transition:
+      translate 0.4s,
+      border-color 0.4s;
+  }
+  .stack dl div {
+    transition: padding-left 0.3s;
+  }
+  .stack dd,
+  .stack dt {
+    transition: color 0.3s;
+  }
+  .log p,
+  .commands button,
+  .shell > p,
+  form {
+    animation: enter 0.28s ease-out backwards;
+  }
+  .commands button:nth-child(even) {
+    animation-delay: 45ms;
+  }
+  .shell form {
+    animation-delay: 90ms;
+  }
+  dialog {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.97;
+    transition:
+      opacity 0.21s,
+      translate 0.21s,
+      scale 0.21s,
+      overlay 0.21s allow-discrete,
+      display 0.21s allow-discrete;
+  }
+  dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    dialog[open] {
+      opacity: 0;
+      translate: 0 14px;
+      scale: 0.97;
+    }
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 850px) {
+    .role {
+      margin-inline: auto;
+    }
+  }
+  @media (max-width: 680px) {
+    .open nav,
+    .open nav a {
+      animation: enter 0.26s ease-out backwards;
+    }
+    .open nav a:nth-child(2) {
+      animation-delay: 45ms;
+    }
+    .open nav a:nth-child(3) {
+      animation-delay: 90ms;
+    }
+    .open nav a:nth-child(4) {
+      animation-delay: 135ms;
+    }
+  }
+  @media (hover: hover) {
+    .button:hover,
+    .terminal-open:hover,
+    .circle:hover,
+    .commands button:hover {
+      translate: 0 -3px;
+    }
+    .brand:hover svg {
+      transform: skew(-8deg) scale(1.1);
+    }
+    .close:hover svg {
+      transform: rotate(90deg);
+    }
+    .terminal-open:hover svg {
+      transform: translateX(3px);
+    }
+    .project:hover .cover:after,
+    .button:hover:after {
+      transform: translateX(110%);
+      transition-duration: 0.72s;
+    }
+    .project:hover,
+    .stack:hover {
+      translate: 0 -6px;
+      border-color: #777;
+    }
+    .stack dl div:hover {
+      padding-left: 8px;
+    }
+    .stack dl div:hover :is(dd, dt) {
+      color: #fff;
+    }
+    .inline-link:hover::after,
+    nav a:hover:after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stage img {
+    animation: trace 0.65s ease-out backwards;
+  }
+  .lite .stage.rendered canvas {
+    animation: none;
+  }
+  .lite .stage img {
+    animation: none;
+  }
+  .lite .nav-row,
+  .lite .stage,
+  .lite .status,
+  .lite .hero-foot,
+  .lite figcaption {
+    animation: enter 0.36s ease-out backwards;
+  }
+  .lite h1 {
+    animation: enter 0.44s 0.04s ease-out backwards;
+  }
+  .lite .bio {
+    animation: enter 0.4s 0.16s ease-out backwards;
+  }
+  .lite .actions {
+    animation: enter 0.4s 0.21s ease-out backwards;
+  }
+  .lite .role {
+    animation: enter 0.38s 0.1s ease-out backwards;
+  }
+}
+
+@keyframes sharpen {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.stage.passive img {
+  visibility: visible;
+}
+.stage.passive canvas {
+  opacity: 0;
+}
