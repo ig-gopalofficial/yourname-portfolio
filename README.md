@@ -2,7 +2,7 @@
 
 A free, responsive portfolio with a live ASCII sculpture, animated typography, an interactive terminal, and three small project demos. Everything runs in the browser with HTML, CSS, and JavaScript. No build step, API keys, or external fonts.
 
-[Download ZIP](https://github.com/ig-gopalofficial/yourname-portfolio/archive/refs/heads/main.zip) · [Fork on GitHub](https://github.com/ig-gopalofficial/yourname-portfolio/fork) · [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fig-gopalofficial%2Fyourname-portfolio)
+[Live demo](https://gopaldevx.vercel.app/) · [Download ZIP](https://github.com/ig-gopalofficial/yourname-portfolio/archive/refs/heads/main.zip) · [Fork on GitHub](https://github.com/ig-gopalofficial/yourname-portfolio/fork) · [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fig-gopalofficial%2Fyourname-portfolio)
 
 ![Yourname portfolio showing the monochrome ASCII sculpture](public/art/preview.jpg)
 
